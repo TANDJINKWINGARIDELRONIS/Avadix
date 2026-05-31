@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMEZONE — Plateforme de Jeux en Ligne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/games.css" />
+</head>
+
+<body>
+  <!-- Canvas particules arrière-plan -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Header fixe -->
+  <header id="main-header">
+    <div class="header-inner">
+      <a href="#" class="logo" data-page="home">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">GAME<span class="accent">ZONE</span></span>
+      </a>
+      <nav class="header-nav">
+        <a href="#" class="nav-link" data-page="home">Hub</a>
+        <a href="#" class="nav-link" data-page="morpion">Morpion</a>
+        <a href="#" class="nav-link" data-page="capoucap">Cap ou Pas Cap</a>
+        <a href="#" class="nav-link" data-page="quiz">Quiz</a>
+        <a href="#" class="nav-link" data-page="logique">Logique</a>
+        <a href="#" class="nav-link" data-page="profil">Profil</a>
+      </nav>
+      <div class="header-player">
+        <span class="player-avatar">👤</span>
+        <span id="header-pseudo">Invité</span>
+      </div>
+      <button class="burger-btn" id="burger-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar mobile -->
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-close" id="sidebar-close">✕</button>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link" data-page="home">🏠 Hub</a>
+      <a href="#" class="nav-link" data-page="morpion">⬡ Morpion</a>
+      <a href="#" class="nav-link" data-page="capoucap">🎯 Cap ou Pas Cap</a>
+      <a href="#" class="nav-link" data-page="quiz">🧠 Quiz</a>
+      <a href="#" class="nav-link" data-page="logique">🔢 Logique</a>
+      <a href="#" class="nav-link" data-page="profil">👤 Profil</a>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Container principal SPA -->
+  <main id="app">
+
+    <!-- ==================== PAGE HOME ==================== -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">🎮 Plateforme de Jeux</div>
+          <h1 class="hero-title">
+            <span class="typewriter" data-text="BIENVENUE SUR GAMEZONE">BIENVENUE SUR AVADIX</span>
+          </h1>
+          <p class="hero-subtitle">4 jeux, des défis, des classements. Que la partie commence.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg pulse" data-page="morpion">Jouer maintenant</button>
+            <button class="btn btn-ghost btn-lg" id="btn-pseudo-setup">Changer de pseudo</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><span class="stat-num" id="stat-games">4</span><span class="stat-label">Jeux</span>
+            </div>
+            <div class="stat-item"><span class="stat-num" id="stat-scores">—</span><span class="stat-label">Parties
+                jouées</span></div>
+            <div class="stat-item"><span class="stat-num">∞</span><span class="stat-label">Défis</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hexagon-grid">
+            <div class="hex hex-1">⬡</div>
+            <div class="hex hex-2">⬡</div>
+            <div class="hex hex-3">⬡</div>
+            <div class="hex hex-4">⬡</div>
+            <div class="hex hex-5">⬡</div>
+            <div class="hex hex-6">⬡</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grille des jeux -->
+      <div class="section-title-wrap">
+        <h2 class="section-title">Nos <span class="accent">Jeux</span></h2>
+        <div class="title-line"></div>
+      </div>
+      <div class="games-grid">
+        <div class="game-card" data-page="morpion">
+          <div class="game-card-glow"></div>
+          <div class="game-card-icon">⬡</div>
+          <div class="game-card-info">
+            <h3 class="game-card-title">Morpion 10×10</h3>
+            <p class="game-card-desc">Aligne 5 symboles pour gagner. Affronte l'IA ou un ami sur une grille 10×10.</p>
+            <div class="game-card-meta">
+              <span class="tag">2 joueurs</span>
+              <span class="tag">vs IA</span>
+              <span class="tag">Stratégie</span>
+            </div>
+          </div>
+          <button class="btn btn-primary game-card-btn">Jouer</button>
+        </div>
+
+        <div class="game-card" data-page="capoucap">
+          <div class="game-card-glow"></div>
+          <div class="game-card-icon">🎯</div>
+          <div class="game-card-info">
+            <h3 class="game-card-title">Cap ou Pas Cap</h3>
+            <p class="game-card-desc">Des défis fous dans 4 catégories. T'es cap ou pas cap de les relever ?</p>
+            <div class="game-card-meta">
+              <span class="tag">Solo</span>
+              <span class="tag">Défi</span>
+              <span class="tag">Fun</span>
+            </div>
+          </div>
+          <button class="btn btn-primary game-card-btn">Jouer</button>
+        </div>
+
+        <div class="game-card" data-page="quiz">
+          <div class="game-card-glow"></div>
+          <div class="game-card-icon">🧠</div>
+          <div class="game-card-info">
+            <h3 class="game-card-title">Quiz Culture</h3>
+            <p class="game-card-desc">Teste tes connaissances en 5 catégories. 10 questions, 20 secondes chacune.</p>
+            <div class="game-card-meta">
+              <span class="tag">Solo</span>
+              <span class="tag">Battle</span>
+              <span class="tag">Culture</span>
+            </div>
+          </div>
+          <button class="btn btn-primary game-card-btn">Jouer</button>
+        </div>
+
+        <div class="game-card" data-page="logique">
+          <div class="game-card-glow"></div>
+          <div class="game-card-icon">🔢</div>
+          <div class="game-card-info">
+            <h3 class="game-card-title">Défi Logique</h3>
+            <p class="game-card-desc">Suites, calcul mental, déductions. 3 niveaux de difficulté pour les cerveaux.</p>
+            <div class="game-card-meta">
+              <span class="tag">Solo</span>
+              <span class="tag">Maths</span>
+              <span class="tag">Logique</span>
+            </div>
+          </div>
+          <button class="btn btn-primary game-card-btn">Jouer</button>
+        </div>
+      </div>
+
+      <!-- Leaderboard global -->
+      <div class="section-title-wrap">
+        <h2 class="section-title">Top <span class="accent">Scores</span></h2>
+        <div class="title-line"></div>
+      </div>
+      <div class="leaderboard-tabs">
+        <button class="tab-btn active" data-game="morpion">Morpion</button>
+        <button class="tab-btn" data-game="capoucap">Cap ou Pas Cap</button>
+        <button class="tab-btn" data-game="quiz">Quiz</button>
+        <button class="tab-btn" data-game="logique">Logique</button>
+      </div>
+      <div id="global-leaderboard" class="leaderboard-table-wrap">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Joueur</th>
+              <th>Score</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <tr>
+              <td colspan="4" class="empty-state">Aucun score enregistré encore. Soyez le premier !</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE MORPION ==================== -->
+    <section id="page-morpion" class="page">
+      <div class="page-header">
+        <button class="back-btn" data-page="home">← Retour</button>
+        <h1 class="page-title">⬡ Morpion <span class="accent">10×10</span></h1>
+        <div class="page-scores">
+          <span class="score-badge" id="morpion-score-x">❌ <span id="score-x">0</span></span>
+          <span class="score-badge" id="morpion-score-o">⭕ <span id="score-o">0</span></span>
+        </div>
+      </div>
+
+      <div class="morpion-layout">
+        <div class="morpion-controls">
+          <div class="control-group">
+            <label class="control-label">Mode de jeu</label>
+            <div class="toggle-group">
+              <button class="toggle-btn active" id="mode-pvp" data-mode="pvp">👥 vs Joueur</button>
+              <button class="toggle-btn" id="mode-ia" data-mode="ia">🤖 vs IA</button>
+            </div>
+          </div>
+          <div class="control-group" id="ia-difficulty-group" style="display:none;">
+            <label class="control-label">Difficulté IA</label>
+            <select class="select-input" id="ia-difficulty">
+              <option value="1">Facile</option>
+              <option value="2" selected>Moyen</option>
+              <option value="3">Expert</option>
+            </select>
+          </div>
+          <div class="turn-indicator" id="turn-indicator">
+            <span class="turn-text">Tour de : </span>
+            <span class="turn-symbol" id="current-turn">❌</span>
+          </div>
+          <button class="btn btn-secondary w-full" id="morpion-reset">🔄 Nouvelle partie</button>
+          <div class="morpion-history">
+            <h4>Historique local</h4>
+            <div id="morpion-history-list" class="history-list"></div>
+          </div>
+        </div>
+        <div class="morpion-board-wrap">
+          <div id="morpion-board" class="morpion-board" role="grid" aria-label="Grille de jeu Morpion"></div>
+          <div id="morpion-overlay" class="game-overlay hidden">
+            <div class="overlay-content">
+              <div class="overlay-icon" id="overlay-icon">🎉</div>
+              <h2 id="overlay-title">Victoire !</h2>
+              <p id="overlay-msg">Le joueur X a gagné !</p>
+              <button class="btn btn-primary btn-lg" id="overlay-replay">Rejouer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE CAP OU PAS CAP ==================== -->
+    <section id="page-capoucap" class="page">
+      <div class="page-header">
+        <button class="back-btn" data-page="home">← Retour</button>
+        <h1 class="page-title">🎯 Cap ou <span class="accent">Pas Cap</span></h1>
+        <div class="page-scores">
+          <span class="score-badge">Points: <span id="cap-total-score">0</span></span>
+        </div>
+      </div>
+
+      <div class="cap-layout">
+        <div class="cap-categories">
+          <label class="control-label">Catégorie</label>
+          <div class="category-filters">
+            <button class="cat-btn active" data-cat="all">Toutes</button>
+            <button class="cat-btn" data-cat="physique">💪 Physique</button>
+            <button class="cat-btn" data-cat="creativite">🎨 Créativité</button>
+            <button class="cat-btn" data-cat="humour">😂 Humour</button>
+            <button class="cat-btn" data-cat="courage">🦁 Courage</button>
+          </div>
+          <div class="cap-stats-panel">
+            <div class="cap-stat"><span id="cap-accepted">0</span><small>Acceptés</small></div>
+            <div class="cap-stat"><span id="cap-refused">0</span><small>Refusés</small></div>
+            <div class="cap-stat"><span id="cap-streak">0</span><small>Série</small></div>
+          </div>
+        </div>
+
+        <div class="cap-main">
+          <div class="defi-card" id="defi-card">
+            <div class="defi-card-inner" id="defi-card-inner">
+              <div class="defi-front">
+                <div class="defi-category-badge" id="defi-cat-badge">🎯</div>
+                <h2 class="defi-question" id="defi-question">Prêt à relever un défi ?</h2>
+                <p class="defi-hint" id="defi-hint">Appuyez sur "Nouveau défi" pour commencer !</p>
+                <div class="defi-points-badge">+<span id="defi-points">10</span> pts</div>
+              </div>
+            </div>
+          </div>
+          <div class="cap-actions">
+            <button class="btn btn-cap-refuse" id="btn-refuse" disabled>😅 Pas cap...</button>
+            <button class="btn btn-secondary" id="btn-new-defi">🎲 Nouveau défi</button>
+            <button class="btn btn-cap-accept" id="btn-accept" disabled>💪 J'accepte le cap !</button>
+          </div>
+          <div id="cap-feedback" class="cap-feedback hidden"></div>
+        </div>
+
+        <div class="cap-leaderboard-side">
+          <h4>Mes derniers défis</h4>
+          <div id="cap-history" class="cap-history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE QUIZ ==================== -->
+    <section id="page-quiz" class="page">
+      <div class="page-header">
+        <button class="back-btn" data-page="home">← Retour</button>
+        <h1 class="page-title">🧠 Quiz <span class="accent">Culture</span></h1>
+        <div class="page-scores">
+          <span class="score-badge">Score: <span id="quiz-live-score">0</span></span>
+        </div>
+      </div>
+
+      <!-- Écran de sélection de catégorie -->
+      <div id="quiz-setup" class="quiz-setup">
+        <h2 class="setup-title">Choisissez une catégorie</h2>
+        <div class="quiz-categories-grid">
+          <button class="quiz-cat-card" data-category="culture">
+            <span class="qcat-icon">📚</span>
+            <span class="qcat-name">Culture Générale</span>
+            <span class="qcat-count">20 questions</span>
+          </button>
+          <button class="quiz-cat-card" data-category="sciences">
+            <span class="qcat-icon">🔬</span>
+            <span class="qcat-name">Sciences</span>
+            <span class="qcat-count">20 questions</span>
+          </button>
+          <button class="quiz-cat-card" data-category="histoire">
+            <span class="qcat-icon">🏛️</span>
+            <span class="qcat-name">Histoire</span>
+            <span class="qcat-count">20 questions</span>
+          </button>
+          <button class="quiz-cat-card" data-category="sport">
+            <span class="qcat-icon">⚽</span>
+            <span class="qcat-name">Sport</span>
+            <span class="qcat-count">20 questions</span>
+          </button>
+          <button class="quiz-cat-card" data-category="technologie">
+            <span class="qcat-icon">💻</span>
+            <span class="qcat-name">Technologie</span>
+            <span class="qcat-count">20 questions</span>
+          </button>
+          <button class="quiz-cat-card quiz-cat-all" data-category="all">
+            <span class="qcat-icon">🎲</span>
+            <span class="qcat-name">Mélange aléatoire</span>
+            <span class="qcat-count">Toutes catégories</span>
+          </button>
+        </div>
+        <div class="quiz-mode-select">
+          <h3>Mode de jeu</h3>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="quiz-mode-solo">🎮 Solo</button>
+            <button class="toggle-btn" id="quiz-mode-battle">⚔️ Battle (2J)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone de jeu du quiz -->
+      <div id="quiz-game" class="quiz-game hidden">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="quiz-question-num">Question 1/10</span>
+          <span id="quiz-category-label">Culture Générale</span>
+          <div class="quiz-timer-wrap">
+            <svg class="timer-circle" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#1A2E4A" stroke-width="4" />
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#0066FF" stroke-width="4" stroke-dasharray="113"
+                stroke-dashoffset="0" id="timer-circle-stroke" stroke-linecap="round" transform="rotate(-90 22 22)" />
+            </svg>
+            <span id="quiz-timer">20</span>
+          </div>
+        </div>
+        <div class="quiz-question-card">
+          <p id="quiz-question-text" class="quiz-question-text">Question ici</p>
+        </div>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback hidden">
+          <span id="quiz-feedback-text"></span>
+          <small id="quiz-explanation"></small>
+        </div>
+      </div>
+
+      <!-- Écran de résultats -->
+      <div id="quiz-results" class="quiz-results hidden">
+        <div class="results-card">
+          <div class="results-grade" id="results-grade">S</div>
+          <h2 id="results-title">Excellent !</h2>
+          <div class="results-score-big" id="results-score-big">0 pts</div>
+          <p id="results-detail">0/10 bonnes réponses (0%)</p>
+          <div class="results-breakdown" id="results-breakdown"></div>
+          <div class="results-actions">
+            <button class="btn btn-primary" id="quiz-replay">🔄 Rejouer</button>
+            <button class="btn btn-ghost" data-page="home">🏠 Accueil</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE LOGIQUE ==================== -->
+    <section id="page-logique" class="page">
+      <div class="page-header">
+        <button class="back-btn" data-page="home">← Retour</button>
+        <h1 class="page-title">🔢 Défi <span class="accent">Logique</span></h1>
+        <div class="page-scores">
+          <span class="score-badge">Score: <span id="logic-live-score">0</span></span>
+        </div>
+      </div>
+
+      <!-- Setup logique -->
+      <div id="logic-setup" class="logic-setup">
+        <h2 class="setup-title">Choisissez votre défi</h2>
+        <div class="logic-type-grid">
+          <button class="logic-type-card" data-type="suite">
+            <span class="ltype-icon">🔢</span>
+            <span class="ltype-name">Suites Numériques</span>
+            <span class="ltype-desc">Trouvez le prochain nombre</span>
+          </button>
+          <button class="logic-type-card" data-type="calcul">
+            <span class="ltype-icon">⚡</span>
+            <span class="ltype-name">Calcul Mental</span>
+            <span class="ltype-desc">Le plus vite possible</span>
+          </button>
+          <button class="logic-type-card" data-type="deduction">
+            <span class="ltype-icon">🕵️</span>
+            <span class="ltype-name">Déduction Logique</span>
+            <span class="ltype-desc">Trouvez la règle cachée</span>
+          </button>
+        </div>
+        <div class="logic-difficulty-select">
+          <h3>Difficulté</h3>
+          <div class="diff-buttons">
+            <button class="diff-btn active" data-diff="facile">😊 Facile</button>
+            <button class="diff-btn" data-diff="moyen">😤 Moyen</button>
+            <button class="diff-btn" data-diff="expert">💀 Expert</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="logic-start-btn">Commencer les défis !</button>
+      </div>
+
+      <!-- Zone de jeu logique -->
+      <div id="logic-game" class="logic-game hidden">
+        <div class="logic-header">
+          <div class="logic-info">
+            <span id="logic-type-label">Suites</span>
+            <span id="logic-diff-label" class="diff-badge">Facile</span>
+            <span id="logic-num-label">Défi 1/10</span>
+          </div>
+          <div class="logic-timer-big" id="logic-timer-display">0.0s</div>
+        </div>
+        <div class="logic-puzzle-card" id="logic-puzzle-card">
+          <div id="logic-puzzle-content" class="logic-puzzle-content">
+            <!-- Contenu dynamique -->
+          </div>
+          <div class="logic-input-zone">
+            <input type="number" id="logic-answer-input" class="logic-input" placeholder="Votre réponse..."
+              autocomplete="off" />
+            <button class="btn btn-primary" id="logic-submit-btn">Valider →</button>
+          </div>
+        </div>
+        <div id="logic-feedback" class="logic-feedback hidden">
+          <div id="logic-feedback-content"></div>
+        </div>
+        <div class="logic-progress-info">
+          <span>Score actuel: <strong id="logic-current-score">0</strong></span>
+          <span>Série: <strong id="logic-streak-display">0</strong> 🔥</span>
+        </div>
+      </div>
+
+      <!-- Résultats logique -->
+      <div id="logic-results" class="logic-results hidden">
+        <div class="results-card">
+          <div class="results-grade" id="logic-grade">A</div>
+          <h2 id="logic-results-title">Bien joué !</h2>
+          <div class="results-score-big" id="logic-score-final">0 pts</div>
+          <p id="logic-results-detail">0/10 bonnes réponses</p>
+          <div class="logic-results-stats" id="logic-results-stats"></div>
+          <div class="results-actions">
+            <button class="btn btn-primary" id="logic-replay-btn">🔄 Rejouer</button>
+            <button class="btn btn-ghost" data-page="home">🏠 Accueil</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE PROFIL ==================== -->
+    <section id="page-profil" class="page">
+      <div class="page-header">
+        <button class="back-btn" data-page="home">← Retour</button>
+        <h1 class="page-title">👤 Mon <span class="accent">Profil</span></h1>
+      </div>
+      <div class="profil-layout">
+        <div class="profil-card">
+          <div class="profil-avatar">👤</div>
+          <h2 id="profil-pseudo-display">Joueur</h2>
+          <div class="profil-edit">
+            <input type="text" id="profil-pseudo-input" class="input-field" placeholder="Votre pseudo..."
+              maxlength="20" />
+            <button class="btn btn-primary" id="profil-save-btn">Sauvegarder</button>
+          </div>
+        </div>
+        <div class="profil-stats-grid">
+          <div class="pstat-card">
+            <span class="pstat-icon">⬡</span>
+            <div class="pstat-info">
+              <span class="pstat-label">Morpion</span>
+              <span class="pstat-val" id="pstat-morpion">—</span>
+            </div>
+          </div>
+          <div class="pstat-card">
+            <span class="pstat-icon">🎯</span>
+            <div class="pstat-info">
+              <span class="pstat-label">Cap ou Pas Cap</span>
+              <span class="pstat-val" id="pstat-cap">—</span>
+            </div>
+          </div>
+          <div class="pstat-card">
+            <span class="pstat-icon">🧠</span>
+            <div class="pstat-info">
+              <span class="pstat-label">Quiz</span>
+              <span class="pstat-val" id="pstat-quiz">—</span>
+            </div>
+          </div>
+          <div class="pstat-card">
+            <span class="pstat-icon">🔢</span>
+            <div class="pstat-info">
+              <span class="pstat-label">Logique</span>
+              <span class="pstat-val" id="pstat-logique">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="profil-history">
+          <h3>Historique des parties</h3>
+          <div id="profil-history-list" class="profil-history-list">
+            <p class="empty-state">Aucune partie jouée pour l'instant.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de saisie du pseudo -->
+  <div id="pseudo-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h2>👋 Bienvenue sur <span class="accent">GameZone</span> !</h2>
+      <p>Entrez votre pseudo pour commencer</p>
+      <input type="text" id="modal-pseudo-input" class="input-field" placeholder="VotrePseudo123" maxlength="20"
+        autocomplete="off" />
+      <button class="btn btn-primary btn-lg w-full" id="modal-pseudo-confirm">C'est parti ! 🚀</button>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/morpion.js"></script>
+  <script src="js/capoucap.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/logique.js"></script>
+</body>
+
+</html>
